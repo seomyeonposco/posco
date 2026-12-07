@@ -375,72 +375,226 @@
         </div>
       </div>
 
-      <div class="flex flex-col gap-4">
-        <div class="flex items-end justify-between px-1">
+      <section id="realty-calculator-section" class="flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
           <div class="flex flex-col gap-0.5">
-            <span class="text-[12px] font-bold text-[#8c6826] tracking-[0.06em] uppercase">Featured Properties</span>
-            <h2 class="text-[20px] sm:text-[22px] text-on-surface font-bold tracking-[-0.02em]">센트럴스타 추천 매물</h2>
+            <span class="text-[12px] font-bold text-[#8c6826] tracking-[0.06em] uppercase">Smart Real Estate Tools</span>
+            <h2 class="text-[20px] sm:text-[22px] text-on-surface font-bold tracking-[-0.02em]">스마트 부동산 계산기</h2>
           </div>
-          <a href="news.html" class="min-h-[44px] inline-flex items-center gap-1 px-2 text-[14px] text-primary font-bold hover:opacity-80">
-            소식 더보기 <span class="material-symbols-outlined text-[16px]">chevron_right</span>
-          </a>
+          <span class="text-[13px] text-muted">중개보수 · 대출 이자 · 전월세 전환 · 평형 환산을 바로 확인하세요</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="w-full rounded-2xl bg-white p-5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.08)] border border-slate-200/80 hover:border-primary/30 hover:shadow-md transition-all flex flex-col gap-3.5 group">
-            <div class="flex gap-4 items-start">
-              <div class="w-24 h-24 rounded-xl bg-cover bg-center shrink-0 border border-slate-100 group-hover:scale-[1.02] transition-transform" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCyvzL-OSwo3jPYy9G__Aeq4rn5wkHuk3b8M-kL3YIsibKM31SOb5oj0IIGpUab68QF-XySEMDgRZjENI-LeKb5gmTI1GS7WjmdgxruoEjbG90TSLr08PSnMm4o5Z8BqDfuUfQaN_nCeJWkWNIEgk45smz5KU-QNR-Ikm499l2OB_HH9Zrj-lUT4QDtPfmA_El4MOshrHjVzQ8ECCJky0FZd29H2iQSaCehCgqh2mM');"></div>
-              <div class="flex flex-col gap-1 flex-1 min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded bg-[#0c2340] text-white text-[11px] font-bold">매매</span>
-                  <span class="text-[12px] text-muted font-medium">102동 · 고층</span>
+
+        <div class="w-full rounded-3xl bg-white p-5 sm:p-7 shadow-[0_12px_36px_-14px_rgba(15,23,42,0.09)] border border-slate-200/90 flex flex-col gap-6">
+          <div id="calc-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-100">
+            <button type="button" data-calc-tab="fee" class="min-h-[44px] px-3 py-2 rounded-xl bg-primary text-white text-[14px] font-bold shadow-sm transition-all flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">calculate</span>
+              중개보수
+            </button>
+            <button type="button" data-calc-tab="loan" class="min-h-[44px] px-3 py-2 rounded-xl bg-transparent text-slate-700 text-[14px] font-semibold hover:text-primary transition-all flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">account_balance</span>
+              대출 이자
+            </button>
+            <button type="button" data-calc-tab="rent" class="min-h-[44px] px-3 py-2 rounded-xl bg-transparent text-slate-700 text-[14px] font-semibold hover:text-primary transition-all flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+              전월세 전환
+            </button>
+            <button type="button" data-calc-tab="area" class="min-h-[44px] px-3 py-2 rounded-xl bg-transparent text-slate-700 text-[14px] font-semibold hover:text-primary transition-all flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">square_foot</span>
+              평수·면적
+            </button>
+          </div>
+
+          <div id="calc-panel-fee" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-7 flex flex-col gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <label for="fee-property-type" class="text-[13px] font-semibold text-slate-700">매물 유형</label>
+                  <select id="fee-property-type" class="w-full min-h-[46px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[14px] font-medium focus:bg-white focus:outline-none focus:border-primary">
+                    <option value="house">주택 (아파트·빌라·단독)</option>
+                    <option value="officetel">주거용 오피스텔 (85㎡ 이하)</option>
+                    <option value="commercial">상가·토지·기타 부동산</option>
+                  </select>
                 </div>
-                <h3 class="text-[16px] font-bold text-on-surface truncate">서면더샵센트럴스타 39평</h3>
-                <p class="text-[18px] font-bold text-primary tabular-nums tracking-[-0.02em]">8억 5,000만원</p>
+                <div class="flex flex-col gap-1.5">
+                  <label for="fee-deal-type" class="text-[13px] font-semibold text-slate-700">거래 형태</label>
+                  <select id="fee-deal-type" class="w-full min-h-[46px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[14px] font-medium focus:bg-white focus:outline-none focus:border-primary">
+                    <option value="sale">매매 · 교환</option>
+                    <option value="jeonse">전세</option>
+                    <option value="monthly">월세</option>
+                  </select>
+                </div>
+              </div>
+              <div id="fee-price-wrap" class="flex flex-col gap-1.5">
+                <label for="fee-price" id="fee-price-label" class="text-[13px] font-semibold text-slate-700">거래금액 (만원)</label>
+                <div class="relative">
+                  <input id="fee-price" type="number" min="0" step="100" value="85000" class="w-full min-h-[46px] pl-4 pr-14 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[15px] font-semibold tabular-nums focus:bg-white focus:outline-none focus:border-primary">
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-[13px] text-muted font-medium">만원</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <button type="button" data-fee-preset="30000" class="min-h-[36px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-primary hover:text-white text-[12px] font-semibold text-slate-700 transition-colors">3억</button>
+                  <button type="button" data-fee-preset="50000" class="min-h-[36px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-primary hover:text-white text-[12px] font-semibold text-slate-700 transition-colors">5억</button>
+                  <button type="button" data-fee-preset="85000" class="min-h-[36px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-primary hover:text-white text-[12px] font-semibold text-slate-700 transition-colors">8.5억</button>
+                  <button type="button" data-fee-preset="100000" class="min-h-[36px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-primary hover:text-white text-[12px] font-semibold text-slate-700 transition-colors">10억</button>
+                </div>
+              </div>
+              <div id="fee-monthly-wrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <label for="fee-deposit" class="text-[13px] font-semibold text-slate-700">보증금 (만원)</label>
+                  <input id="fee-deposit" type="number" min="0" step="100" value="5000" class="w-full min-h-[46px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[15px] font-semibold tabular-nums focus:bg-white focus:outline-none focus:border-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="fee-monthly" class="text-[13px] font-semibold text-slate-700">월세 (만원)</label>
+                  <input id="fee-monthly" type="number" min="0" step="5" value="180" class="w-full min-h-[46px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[15px] font-semibold tabular-nums focus:bg-white focus:outline-none focus:border-primary">
+                </div>
               </div>
             </div>
-            <div class="pt-3 flex items-center justify-between border-t border-slate-100 text-[13px]">
-              <span class="text-muted">방 3개 · 욕실 2개</span>
-              <span class="text-slate-700 font-semibold">입주협의</span>
+            <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#0c2340] to-[#173c6e] text-white p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                  <span class="text-[13px] text-slate-200">법정 상한요율 기준</span>
+                  <span id="fee-rate-badge" class="px-2.5 py-0.5 rounded-full bg-white/15 text-[#f3dfb1] text-[12px] font-bold tabular-nums">0.4%</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="text-[13px] text-slate-300">최대 중개보수 (부가세 별도)</span>
+                  <p id="fee-result-main" class="text-[26px] sm:text-[28px] font-bold text-[#f3dfb1] tabular-nums tracking-[-0.02em]">340만원</p>
+                  <span id="fee-result-sub" class="text-[13px] text-slate-200 tabular-nums">부가세(10%) 포함 시 374만원 · 적용금액 8억 5,000만원</span>
+                </div>
+              </div>
+              <a href="tel:051-809-8545" class="min-h-[44px] w-full rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors">
+                <span class="material-symbols-outlined text-[17px]">call</span>
+                대표 중개사 수수료·계약 상담 (051-809-8545)
+              </a>
             </div>
           </div>
 
-          <div class="w-full rounded-2xl bg-white p-5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.08)] border border-slate-200/80 hover:border-primary/30 hover:shadow-md transition-all flex flex-col gap-3.5 group">
-            <div class="flex gap-4 items-start">
-              <div class="w-24 h-24 rounded-xl bg-cover bg-center shrink-0 border border-slate-100 group-hover:scale-[1.02] transition-transform" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBWoUmIYofbMbV4di629PV30T91yHM_OF4EaypWUVFVcXltsvVGmC5Jdl-uC5ppuVIyA2CJOkACPklT4rjK9juYjGAbU7yhEpczDtUuTnGj8szFwkhMhhztCXqVznIPfKZBvOeA-AFlX2uCNHsASzHILsx0mDdSVwDp7IKOf-GFSFy-KEskm_ppVSMIdvJ9vnhiOicq75_i9IlYyt0fTPKJ80EJAVSx6aRlPsbThW4');"></div>
-              <div class="flex flex-col gap-1 flex-1 min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded bg-[#1d4b88] text-white text-[11px] font-bold">전세</span>
-                  <span class="text-[12px] text-muted font-medium">101동 · 중층</span>
+          <div id="calc-panel-loan" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-7 flex flex-col gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <label for="loan-amount" class="text-[13px] font-semibold text-slate-700">대출 원금 (만원)</label>
+                  <input id="loan-amount" type="number" min="0" step="500" value="40000" class="w-full min-h-[46px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[15px] font-semibold tabular-nums focus:bg-white focus:outline-none focus:border-primary">
                 </div>
-                <h3 class="text-[16px] font-bold text-on-surface truncate">서면더샵센트럴스타 47평</h3>
-                <p class="text-[18px] font-bold text-primary tabular-nums tracking-[-0.02em]">6억 2,000만원</p>
+                <div class="flex flex-col gap-1.5">
+                  <label for="loan-method" class="text-[13px] font-semibold text-slate-700">상환 방식</label>
+                  <select id="loan-method" class="w-full min-h-[46px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[14px] font-medium focus:bg-white focus:outline-none focus:border-primary">
+                    <option value="equal_pi">원리금균등 분할상환</option>
+                    <option value="equal_p">원금균등 분할상환</option>
+                    <option value="bullet">만기일시 상환</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <label for="loan-rate" class="text-[13px] font-semibold text-slate-700">연 이자율 (%)</label>
+                  <input id="loan-rate" type="number" min="0" max="20" step="0.1" value="4.0" class="w-full min-h-[46px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[15px] font-semibold tabular-nums focus:bg-white focus:outline-none focus:border-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="loan-years" class="text-[13px] font-semibold text-slate-700">대출 기간 (년)</label>
+                  <input id="loan-years" type="number" min="1" max="50" step="1" value="30" class="w-full min-h-[46px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[15px] font-semibold tabular-nums focus:bg-white focus:outline-none focus:border-primary">
+                </div>
               </div>
             </div>
-            <div class="pt-3 flex items-center justify-between border-t border-slate-100 text-[13px]">
-              <span class="text-muted">방 3개 · 욕실 2개</span>
-              <span class="text-slate-700 font-semibold">즉시입주 가능</span>
+            <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#0c2340] to-[#173c6e] text-white p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                  <span class="text-[13px] text-slate-200">예상 월 상환액 (1회차)</span>
+                  <span id="loan-method-badge" class="px-2.5 py-0.5 rounded-full bg-white/15 text-[#f3dfb1] text-[12px] font-bold">원리금균등</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <p id="loan-monthly-main" class="text-[26px] sm:text-[28px] font-bold text-[#f3dfb1] tabular-nums tracking-[-0.02em]">약 191만원</p>
+                  <span id="loan-total-sub" class="text-[13px] text-slate-200 tabular-nums">총 이자 약 2억 8,748만원 · 총 상환액 6억 8,748만원</span>
+                </div>
+              </div>
+              <a href="#quick-listing-form" class="min-h-[44px] w-full rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors">
+                매수·자금 계획 간편 문의 남기기 →
+              </a>
             </div>
           </div>
 
-          <div class="w-full rounded-2xl bg-white p-5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.08)] border border-slate-200/80 hover:border-primary/30 hover:shadow-md transition-all flex flex-col gap-3.5 group">
-            <div class="flex gap-4 items-start">
-              <div class="w-24 h-24 rounded-xl bg-cover bg-center shrink-0 border border-slate-100 group-hover:scale-[1.02] transition-transform" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCoGgpj5prcd9YLSI-eumssZKfz8FEepDOhfQda7ggwWOMA4KztCW57ieOXzi49UmGK6N71xh9cujbgKgIyiW3e9EBqrvqT8DpHDv-iVf8ovUKvERP0IZlicQRughpxtecNr2AT8rLHii5FItDvB5XjuvME0k0fpWYG1pbCEf-o0zfbiBMWRTr8LW8W0lwBsiPdzVzXRD54Pr70PMln65lAt3ruzxEygf2iZEkP0S4');"></div>
-              <div class="flex flex-col gap-1 flex-1 min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded bg-[#8c6826] text-white text-[11px] font-bold">월세</span>
-                  <span class="text-[12px] text-muted font-medium">103동 · 로얄층</span>
+          <div id="calc-panel-rent" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-7 flex flex-col gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="rent-mode" class="text-[13px] font-semibold text-slate-700">전환 방향</label>
+                <select id="rent-mode" class="w-full min-h-[46px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[14px] font-medium focus:bg-white focus:outline-none focus:border-primary">
+                  <option value="to_monthly">전세 → 보증부 월세로 전환</option>
+                  <option value="to_jeonse">월세 → 전세 환산가 계산</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <label for="rent-a" id="rent-a-label" class="text-[13px] font-semibold text-slate-700">기존 전세금 (만원)</label>
+                  <input id="rent-a" type="number" min="0" step="500" value="50000" class="w-full min-h-[46px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[15px] font-semibold tabular-nums focus:bg-white focus:outline-none focus:border-primary">
                 </div>
-                <h3 class="text-[16px] font-bold text-on-surface truncate">서면더샵센트럴스타 33평</h3>
-                <p class="text-[17px] font-bold text-primary tabular-nums tracking-[-0.02em]">보증금 5,000 / 월 180만</p>
+                <div class="flex flex-col gap-1.5">
+                  <label for="rent-b" id="rent-b-label" class="text-[13px] font-semibold text-slate-700">변경 보증금 (만원)</label>
+                  <input id="rent-b" type="number" min="0" step="500" value="10000" class="w-full min-h-[46px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[15px] font-semibold tabular-nums focus:bg-white focus:outline-none focus:border-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="rent-rate" class="text-[13px] font-semibold text-slate-700">전월세 전환율 (%)</label>
+                  <input id="rent-rate" type="number" min="0.5" max="15" step="0.1" value="4.5" class="w-full min-h-[46px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[15px] font-semibold tabular-nums focus:bg-white focus:outline-none focus:border-primary">
+                </div>
               </div>
             </div>
-            <div class="pt-3 flex items-center justify-between border-t border-slate-100 text-[13px]">
-              <span class="text-muted">방 2개 · 욕실 2개</span>
-              <span class="text-slate-700 font-semibold">입주 협의</span>
+            <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#0c2340] to-[#173c6e] text-white p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                  <span id="rent-result-title" class="text-[13px] text-slate-200">예상 적정 월세</span>
+                  <span id="rent-rate-badge" class="px-2.5 py-0.5 rounded-full bg-white/15 text-[#f3dfb1] text-[12px] font-bold tabular-nums">전환율 4.5%</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <p id="rent-result-main" class="text-[26px] sm:text-[28px] font-bold text-[#f3dfb1] tabular-nums tracking-[-0.02em]">월 150만원</p>
+                  <span id="rent-result-sub" class="text-[13px] text-slate-200 tabular-nums">전환 차액 4억원 기준 · 보증금 1억원 + 월세 150만원</span>
+                </div>
+              </div>
+              <a href="tel:051-809-8545" class="min-h-[44px] w-full rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors">
+                <span class="material-symbols-outlined text-[17px]">call</span>
+                서면 시세 기준 전·월세 맞춤 상담
+              </a>
             </div>
           </div>
+
+          <div id="calc-panel-area" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-7 flex flex-col gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <label for="area-pyeong" class="text-[13px] font-semibold text-slate-700">평수 (평)</label>
+                  <input id="area-pyeong" type="number" min="0" step="0.1" value="39" class="w-full min-h-[46px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[15px] font-semibold tabular-nums focus:bg-white focus:outline-none focus:border-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="area-sqm" class="text-[13px] font-semibold text-slate-700">면적 (㎡)</label>
+                  <input id="area-sqm" type="number" min="0" step="0.1" value="128.9" class="w-full min-h-[46px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-[15px] font-semibold tabular-nums focus:bg-white focus:outline-none focus:border-primary">
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="text-[12px] font-semibold text-slate-500">주요 아파트 평형 빠른 선택</span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-area-sqm="59.9" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-primary hover:text-white text-[13px] font-semibold text-slate-700 transition-colors">전용 59㎡ (약 18평)</button>
+                  <button type="button" data-area-sqm="84.9" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-primary hover:text-white text-[13px] font-semibold text-slate-700 transition-colors">전용 84㎡ (약 25.7평)</button>
+                  <button type="button" data-area-sqm="102.5" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-primary hover:text-white text-[13px] font-semibold text-slate-700 transition-colors">전용 102㎡ (약 31평)</button>
+                  <button type="button" data-area-sqm="128.9" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-primary hover:text-white text-[13px] font-semibold text-slate-700 transition-colors">공급 128.9㎡ (39평형)</button>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#0c2340] to-[#173c6e] text-white p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                  <span class="text-[13px] text-slate-200">환산 결과 (1평 = 3.3058㎡)</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-[#f3dfb1] text-[12px] font-bold">즉시 계산</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <p id="area-result-main" class="text-[26px] sm:text-[28px] font-bold text-[#f3dfb1] tabular-nums tracking-[-0.02em]">39평 = 128.93㎡</p>
+                  <span id="area-result-sub" class="text-[13px] text-slate-200 tabular-nums">가로×세로 정사각형 기준 약 11.4m × 11.4m</span>
+                </div>
+              </div>
+              <a href="#quick-listing-form" class="min-h-[44px] w-full rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[13px] font-bold flex items-center justify-center gap-1.5 transition-colors">
+                원하는 평형 매물 접수하기 →
+              </a>
+            </div>
+          </div>
+
+          <p class="text-[12px] text-muted border-t border-slate-100 pt-3">※ 본 계산기는 참고용 시뮬레이션이며, 실제 중개보수·대출 금리·전환율은 계약 조건 및 금융기관·법령 기준에 따라 달라질 수 있습니다.</p>
         </div>
-      </div>
+      </section>
 
       <div class="w-full rounded-3xl bg-white p-6 md:p-7 shadow-[0_8px_28px_-12px_rgba(15,23,42,0.08)] border border-slate-200/80 flex flex-col gap-5">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
@@ -552,7 +706,289 @@
         }).join('');
       }
 
-      document.addEventListener('DOMContentLoaded', renderBoardPreview);
+      function formatManwon(valMan) {
+        const rounded = Math.round(valMan);
+        if (rounded <= 0) return '0원';
+        const eok = Math.floor(rounded / 10000);
+        const man = rounded % 10000;
+        if (eok > 0 && man > 0) return eok + '억 ' + man.toLocaleString() + '만원';
+        if (eok > 0) return eok + '억원';
+        return man.toLocaleString() + '만원';
+      }
+
+      function formatWon(won) {
+        const rounded = Math.round(won);
+        if (rounded <= 0) return '0원';
+        if (rounded >= 10000) {
+          const man = rounded / 10000;
+          if (Number.isInteger(man)) return formatManwon(man);
+          const eok = Math.floor(rounded / 100000000);
+          const restMan = Math.floor((rounded % 100000000) / 10000);
+          const restWon = rounded % 10000;
+          let out = '';
+          if (eok > 0) out += eok + '억 ';
+          if (restMan > 0) out += restMan.toLocaleString() + '만 ';
+          if (restWon > 0) out += restWon.toLocaleString();
+          return out.trim() + '원';
+        }
+        return rounded.toLocaleString() + '원';
+      }
+
+      function setupCalculator() {
+        const tabBtns = document.querySelectorAll('#calc-tabs button[data-calc-tab]');
+        const panels = {
+          fee: document.getElementById('calc-panel-fee'),
+          loan: document.getElementById('calc-panel-loan'),
+          rent: document.getElementById('calc-panel-rent'),
+          area: document.getElementById('calc-panel-area')
+        };
+
+        tabBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-calc-tab');
+            tabBtns.forEach(function (b) {
+              b.classList.remove('bg-primary', 'text-white', 'font-bold', 'shadow-sm');
+              b.classList.add('bg-transparent', 'text-slate-700', 'font-semibold');
+            });
+            btn.classList.remove('bg-transparent', 'text-slate-700', 'font-semibold');
+            btn.classList.add('bg-primary', 'text-white', 'font-bold', 'shadow-sm');
+            Object.keys(panels).forEach(function (key) {
+              if (panels[key]) panels[key].classList.toggle('hidden', key !== target);
+            });
+          });
+        });
+
+        const feeProp = document.getElementById('fee-property-type');
+        const feeDeal = document.getElementById('fee-deal-type');
+        const feePriceWrap = document.getElementById('fee-price-wrap');
+        const feePriceLabel = document.getElementById('fee-price-label');
+        const feePrice = document.getElementById('fee-price');
+        const feeMonthlyWrap = document.getElementById('fee-monthly-wrap');
+        const feeDeposit = document.getElementById('fee-deposit');
+        const feeMonthly = document.getElementById('fee-monthly');
+        const feeRateBadge = document.getElementById('fee-rate-badge');
+        const feeMain = document.getElementById('fee-result-main');
+        const feeSub = document.getElementById('fee-result-sub');
+
+        function calcBrokerageFee() {
+          if (!feeProp || !feeDeal) return;
+          const prop = feeProp.value;
+          const deal = feeDeal.value;
+          const isMonthly = deal === 'monthly';
+          feePriceWrap.classList.toggle('hidden', isMonthly);
+          feeMonthlyWrap.classList.toggle('hidden', !isMonthly);
+          if (feePriceLabel) {
+            feePriceLabel.textContent = deal === 'sale' ? '매매금액 (만원)' : '전세보증금 (만원)';
+          }
+
+          let amountWon = 0;
+          if (isMonthly) {
+            const depWon = Math.max(0, Number(feeDeposit.value || 0)) * 10000;
+            const monWon = Math.max(0, Number(feeMonthly.value || 0)) * 10000;
+            const converted100 = depWon + monWon * 100;
+            amountWon = converted100 < 50000000 ? (depWon + monWon * 70) : converted100;
+          } else {
+            amountWon = Math.max(0, Number(feePrice.value || 0)) * 10000;
+          }
+
+          let rate = 0;
+          let cap = Infinity;
+          if (prop === 'commercial') {
+            rate = 0.009;
+          } else if (prop === 'officetel') {
+            rate = deal === 'sale' ? 0.005 : 0.004;
+          } else {
+            if (deal === 'sale') {
+              if (amountWon < 50000000) { rate = 0.006; cap = 250000; }
+              else if (amountWon < 200000000) { rate = 0.005; cap = 800000; }
+              else if (amountWon < 900000000) { rate = 0.004; }
+              else if (amountWon < 1200000000) { rate = 0.005; }
+              else if (amountWon < 1500000000) { rate = 0.006; }
+              else { rate = 0.007; }
+            } else {
+              if (amountWon < 50000000) { rate = 0.005; cap = 200000; }
+              else if (amountWon < 100000000) { rate = 0.004; cap = 300000; }
+              else if (amountWon < 600000000) { rate = 0.003; }
+              else if (amountWon < 1200000000) { rate = 0.004; }
+              else if (amountWon < 1500000000) { rate = 0.005; }
+              else { rate = 0.006; }
+            }
+          }
+
+          const rawFee = amountWon * rate;
+          const finalFee = Math.min(rawFee, cap);
+          const withVat = finalFee * 1.1;
+          feeRateBadge.textContent = (rate * 100).toFixed(1) + '%' + (cap < Infinity ? ' (한도 ' + formatWon(cap) + ')' : '');
+          feeMain.textContent = formatWon(finalFee);
+          feeSub.textContent = '부가세(10%) 포함 시 ' + formatWon(withVat) + ' · 적용금액 ' + formatWon(amountWon);
+        }
+
+        [feeProp, feeDeal, feePrice, feeDeposit, feeMonthly].forEach(function (el) {
+          if (el) el.addEventListener('input', calcBrokerageFee);
+          if (el) el.addEventListener('change', calcBrokerageFee);
+        });
+        document.querySelectorAll('button[data-fee-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (feePrice) {
+              feePrice.value = btn.getAttribute('data-fee-preset');
+              calcBrokerageFee();
+            }
+          });
+        });
+        calcBrokerageFee();
+
+        const loanAmt = document.getElementById('loan-amount');
+        const loanMethod = document.getElementById('loan-method');
+        const loanRate = document.getElementById('loan-rate');
+        const loanYears = document.getElementById('loan-years');
+        const loanMethodBadge = document.getElementById('loan-method-badge');
+        const loanMonthlyMain = document.getElementById('loan-monthly-main');
+        const loanTotalSub = document.getElementById('loan-total-sub');
+
+        function calcLoan() {
+          if (!loanAmt || !loanMethod) return;
+          const P = Math.max(0, Number(loanAmt.value || 0)) * 10000;
+          const annual = Math.max(0, Number(loanRate.value || 0));
+          const years = Math.max(1, Number(loanYears.value || 1));
+          const n = years * 12;
+          const r = annual / 100 / 12;
+          const method = loanMethod.value;
+
+          let firstPay = 0;
+          let totalInterest = 0;
+          let label = '원리금균등';
+
+          if (method === 'equal_pi') {
+            label = '원리금균등';
+            if (r === 0) {
+              firstPay = P / n;
+              totalInterest = 0;
+            } else {
+              const factor = Math.pow(1 + r, n);
+              firstPay = (P * r * factor) / (factor - 1);
+              totalInterest = firstPay * n - P;
+            }
+          } else if (method === 'equal_p') {
+            label = '원금균등';
+            const principalMonth = P / n;
+            firstPay = principalMonth + P * r;
+            totalInterest = P * r * (n + 1) / 2;
+          } else {
+            label = '만기일시';
+            firstPay = P * r;
+            totalInterest = P * r * n;
+          }
+
+          loanMethodBadge.textContent = label;
+          loanMonthlyMain.textContent = '약 ' + formatWon(firstPay);
+          loanTotalSub.textContent = '총 이자 약 ' + formatWon(totalInterest) + ' · 총 상환액 ' + formatWon(P + totalInterest);
+        }
+
+        [loanAmt, loanMethod, loanRate, loanYears].forEach(function (el) {
+          if (el) el.addEventListener('input', calcLoan);
+          if (el) el.addEventListener('change', calcLoan);
+        });
+        calcLoan();
+
+        const rentMode = document.getElementById('rent-mode');
+        const rentALabel = document.getElementById('rent-a-label');
+        const rentBLabel = document.getElementById('rent-b-label');
+        const rentA = document.getElementById('rent-a');
+        const rentB = document.getElementById('rent-b');
+        const rentRate = document.getElementById('rent-rate');
+        const rentTitle = document.getElementById('rent-result-title');
+        const rentBadge = document.getElementById('rent-rate-badge');
+        const rentMain = document.getElementById('rent-result-main');
+        const rentSub = document.getElementById('rent-result-sub');
+
+        function calcRent() {
+          if (!rentMode) return;
+          const mode = rentMode.value;
+          const rate = Math.max(0.1, Number(rentRate.value || 4.5));
+          rentBadge.textContent = '전환율 ' + rate.toFixed(1) + '%';
+
+          if (mode === 'to_monthly') {
+            rentALabel.textContent = '기존 전세금 (만원)';
+            rentBLabel.textContent = '변경 보증금 (만원)';
+            rentTitle.textContent = '예상 적정 월세';
+            const fullDep = Math.max(0, Number(rentA.value || 0));
+            const newDep = Math.max(0, Number(rentB.value || 0));
+            const diff = Math.max(0, fullDep - newDep);
+            const monthlyMan = (diff * (rate / 100)) / 12;
+            rentMain.textContent = '월 ' + formatWon(monthlyMan * 10000);
+            rentSub.textContent = '전환 차액 ' + formatManwon(diff) + ' 기준 · 보증금 ' + formatManwon(newDep) + ' + 월세 ' + formatWon(monthlyMan * 10000);
+          } else {
+            rentALabel.textContent = '현재 보증금 (만원)';
+            rentBLabel.textContent = '현재 월세 (만원)';
+            rentTitle.textContent = '전세 환산 금액';
+            const curDep = Math.max(0, Number(rentA.value || 0));
+            const curMon = Math.max(0, Number(rentB.value || 0));
+            const convertedAdd = (curMon * 12) / (rate / 100);
+            const totalJeonse = curDep + convertedAdd;
+            rentMain.textContent = formatManwon(totalJeonse);
+            rentSub.textContent = '보증금 ' + formatManwon(curDep) + ' + 월세 환산 ' + formatManwon(convertedAdd);
+          }
+        }
+
+        if (rentMode) {
+          rentMode.addEventListener('change', function () {
+            if (rentMode.value === 'to_jeonse') {
+              rentA.value = '5000';
+              rentB.value = '180';
+            } else {
+              rentA.value = '50000';
+              rentB.value = '10000';
+            }
+            calcRent();
+          });
+        }
+        [rentA, rentB, rentRate].forEach(function (el) {
+          if (el) el.addEventListener('input', calcRent);
+        });
+        calcRent();
+
+        const areaPyeong = document.getElementById('area-pyeong');
+        const areaSqm = document.getElementById('area-sqm');
+        const areaMain = document.getElementById('area-result-main');
+        const areaSub = document.getElementById('area-result-sub');
+        const PYEONG_TO_SQM = 3.305785;
+
+        function updateAreaDisplay(pyeong, sqm) {
+          const side = Math.sqrt(Math.max(0, sqm));
+          areaMain.textContent = pyeong.toFixed(1) + '평 = ' + sqm.toFixed(2) + '㎡';
+          areaSub.textContent = '가로×세로 정사각형 기준 약 ' + side.toFixed(1) + 'm × ' + side.toFixed(1) + 'm';
+        }
+
+        if (areaPyeong && areaSqm) {
+          areaPyeong.addEventListener('input', function () {
+            const p = Math.max(0, Number(areaPyeong.value || 0));
+            const s = p * PYEONG_TO_SQM;
+            areaSqm.value = s.toFixed(2);
+            updateAreaDisplay(p, s);
+          });
+          areaSqm.addEventListener('input', function () {
+            const s = Math.max(0, Number(areaSqm.value || 0));
+            const p = s / PYEONG_TO_SQM;
+            areaPyeong.value = p.toFixed(1);
+            updateAreaDisplay(p, s);
+          });
+          document.querySelectorAll('button[data-area-sqm]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const s = Number(btn.getAttribute('data-area-sqm'));
+              const p = s / PYEONG_TO_SQM;
+              areaSqm.value = s.toFixed(1);
+              areaPyeong.value = p.toFixed(1);
+              updateAreaDisplay(p, s);
+            });
+          });
+          updateAreaDisplay(Number(areaPyeong.value), Number(areaSqm.value));
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        setupCalculator();
+        renderBoardPreview();
+      });
     })();
   </script>
 </body>
