@@ -40,7 +40,92 @@ function handleAgentLogin(event) {
 
 function logoutAdmin() {
   sessionStorage.removeItem('isAdmin');
+  sessionStorage.removeItem('adminPassword');
   window.location.reload();
+}
+
+async function getAdminAuthPassword() {
+  const saved = sessionStorage.getItem('adminPassword');
+  if (saved) return saved;
+  const cfg = await loadConfig();
+  return cfg.admin_password || '';
+}
+
+async function submitInquiry(inquiryData) {
+  const res = await fetch('/api/inquiries', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      phone: String(inquiryData.phone || '').trim(),
+      dealType: String(inquiryData.dealType || '매매').trim(),
+      memo: String(inquiryData.memo || '').trim()
+    })
+  });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    throw new Error(data.error || '매물 접수에 실패했습니다.');
+  }
+  return data.inquiry;
+}
+
+async function getInquiries() {
+  if (!isAdmin()) {
+    throw new Error('관리자 권한이 필요합니다.');
+  }
+  const pass = await getAdminAuthPassword();
+  const res = await fetch('/api/inquiries?t=' + Date.now(), {
+    headers: { 'x-admin-password': pass },
+    cache: 'no-store'
+  });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    throw new Error(data.error || '접수된 매물을 불러오지 못했습니다.');
+  }
+  return Array.isArray(data.inquiries) ? data.inquiries : [];
+}
+
+async function updateInquiryStatus(id, status) {
+  if (!isAdmin()) {
+    throw new Error('관리자 권한이 필요합니다.');
+  }
+  const pass = await getAdminAuthPassword();
+  const res = await fetch('/api/inquiries', {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-admin-password': pass
+    },
+    body: JSON.stringify({ id: id, status: status })
+  });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    throw new Error(data.error || '접수 상태 변경에 실패했습니다.');
+  }
+  return Array.isArray(data.inquiries) ? data.inquiries : [];
+}
+
+async function deleteInquiry(id) {
+  if (!isAdmin()) {
+    throw new Error('관리자 권한이 필요합니다.');
+  }
+  const pass = await getAdminAuthPassword();
+  const res = await fetch('/api/inquiries', {
+    method: 'DELETE',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-admin-password': pass
+    },
+    body: JSON.stringify({ id: id })
+  });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    throw new Error(data.error || '접수 내역 삭제에 실패했습니다.');
+  }
+  return Array.isArray(data.inquiries) ? data.inquiries : [];
 }
 
 function encodeUtf8Base64(text) {
@@ -454,3 +539,7 @@ window.deletePost = deletePost;
 window.escapeHtml = escapeHtml;
 window.renderMarkdown = renderMarkdown;
 window.markdownToText = markdownToText;
+window.submitInquiry = submitInquiry;
+window.getInquiries = getInquiries;
+window.updateInquiryStatus = updateInquiryStatus;
+window.deleteInquiry = deleteInquiry;

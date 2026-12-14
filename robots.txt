@@ -6,6 +6,7 @@ Disallow: /news-write
 Disallow: /news-write.html
 Disallow: /api/
 Disallow: /config/
+Disallow: /data/
 
 User-agent: Googlebot
 Allow: /

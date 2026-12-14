@@ -5,25 +5,28 @@
   <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
   <meta name="robots" content="noindex, nofollow">
   <title>관리자 페이지 | 서면포스코부동산</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
   <style>
     @layer base {
       html, body {
         width: 100%;
         margin: 0;
         padding: 0;
-        font-family: "Toss Product Sans", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+        font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
         font-size: 14px;
       }
       body {
         overscroll-behavior: none;
-        background-color: #f8f9ff;
-        color: #191f28;
+        background-color: #f4f6f9;
+        color: #111827;
       }
       .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
       .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
     }
     ::-webkit-scrollbar { display: none; }
     img { max-width: 100%; object-fit: cover; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
   </style>
   <script src="https://cdn.tailwindcss.com"></script>
   <script id="tailwind-config">
@@ -32,21 +35,21 @@
       theme: {
         extend: {
           colors: {
-            "surface-container": "#e9eefb",
-            "on-surface-variant": "#414754",
-            "muted": "#8b95a1",
-            "secondary": "#0056c6",
-            "surface": "#f2f4f6",
+            "surface-container": "#eaeff6",
+            "on-surface-variant": "#475569",
+            "muted": "#64748b",
+            "secondary": "#16355d",
+            "surface": "#f4f6f9",
             "surface-container-lowest": "#ffffff",
-            "weak-background": "#e8f3ff",
+            "weak-background": "#edf2f8",
             "on-secondary": "#ffffff",
-            "danger": "#e42939",
-            "body": "#4e5968",
-            "border": "#e5e8eb",
+            "danger": "#dc2626",
+            "body": "#334155",
+            "border": "#e2e8f0",
             "on-primary": "#ffffff",
-            "on-surface": "#161c25",
-            "primary": "#0059b9",
-            "surface-container-low": "#eff4ff"
+            "on-surface": "#0f172a",
+            "primary": "#0f2c59",
+            "surface-container-low": "#f8fafc"
           },
           fontSize: {
             "headline-sm": ["1.375rem", { lineHeight: "1.35", fontWeight: "700" }],
@@ -56,7 +59,7 @@
             "label-md": ["0.875rem", { lineHeight: "1.4", fontWeight: "600" }],
             "label-sm": ["0.75rem", { lineHeight: "1.4" }]
           },
-          borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+          borderRadius: { DEFAULT: "0.375rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
           spacing: { "space-sm": "8px", "space-xs": "4px", "space-lg": "24px", "gutter": "16px", "space-md": "16px" }
         }
       }
@@ -65,7 +68,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
 </head>
 <body class="bg-surface font-body flex flex-col min-h-screen text-[14px] sm:text-[15px]">
-  <header class="sticky top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl pt-safe border-b border-border/60">
+  <header class="sticky top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-xl pt-safe border-b border-border/80">
     <div class="max-w-5xl mx-auto h-16 px-gutter md:px-6 flex items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-2 min-h-[44px]">
         <span class="text-headline-xs text-on-surface font-bold">서면포스코부동산</span>
@@ -81,18 +84,18 @@
 
   <main class="flex flex-col relative w-full max-w-5xl mx-auto px-gutter md:px-6 pt-6 pb-28 md:pb-12 flex-1">
     <section id="login-view" class="hidden flex-1 flex items-center justify-center py-8">
-      <div class="w-full max-w-md rounded-2xl bg-surface-container-lowest p-6 md:p-8 shadow-sm border border-border/50 flex flex-col gap-5">
+      <div class="w-full max-w-md rounded-2xl bg-surface-container-lowest p-6 md:p-8 shadow-sm border border-border flex flex-col gap-5">
         <div class="flex flex-col gap-1 text-center">
           <div class="w-12 h-12 rounded-2xl bg-weak-background text-primary flex items-center justify-center mx-auto mb-2">
             <span class="material-symbols-outlined text-[24px]">lock</span>
           </div>
           <h1 class="text-headline-sm text-on-surface font-bold">관리자 로그인</h1>
-          <p class="text-body-sm text-body">게시판 관리를 위해 관리자 비밀번호를 입력해 주세요.</p>
+          <p class="text-body-sm text-body">접수된 매물 확인 및 게시판 관리를 위해 비밀번호를 입력해 주세요.</p>
         </div>
         <form id="admin-login-form" class="flex flex-col gap-4">
           <div class="flex flex-col gap-1.5">
             <label for="admin-password" class="text-label-md text-on-surface-variant">비밀번호</label>
-            <input id="admin-password" type="password" required placeholder="비밀번호 입력" class="w-full min-h-[48px] px-4 rounded-xl bg-surface text-on-surface text-body-md placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <input id="admin-password" type="password" required placeholder="비밀번호 입력" class="w-full min-h-[48px] px-4 rounded-xl bg-surface border border-border text-on-surface text-body-md placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/20">
           </div>
           <button type="submit" class="w-full min-h-[48px] rounded-xl bg-primary text-on-primary font-bold text-body-md shadow-sm active:scale-[0.98] transition-transform">
             로그인
@@ -102,46 +105,79 @@
       </div>
     </section>
 
-    <section id="dashboard-view" class="hidden flex flex-col gap-6">
-      <div class="rounded-2xl bg-surface-container-lowest p-5 md:p-6 shadow-sm border border-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="flex flex-col gap-1">
-          <h1 class="text-headline-sm text-on-surface font-bold">게시글 관리</h1>
-          <p class="text-body-sm text-body">새 글을 작성하거나 기존 게시글을 수정·삭제할 수 있습니다.</p>
+    <section id="dashboard-view" class="hidden flex flex-col gap-8">
+      <div class="flex flex-col gap-4">
+        <div class="rounded-2xl bg-surface-container-lowest p-5 md:p-6 shadow-sm border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2">
+              <h1 class="text-headline-sm text-on-surface font-bold">접수된 매물</h1>
+              <span id="inquiry-pending-badge" class="px-2.5 py-0.5 rounded-full bg-[#f7f1e3] text-[#8c6826] text-label-sm font-bold tabular-nums">대기 0건</span>
+            </div>
+            <p class="text-body-sm text-body">메인 페이지 간편 매물 접수로 들어온 고객 문의 내역입니다. (관리자 전용)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="refresh-inquiries-btn" type="button" class="min-h-[44px] px-4 rounded-xl bg-surface-container text-on-surface font-bold text-body-sm inline-flex items-center justify-center gap-1.5 hover:bg-primary hover:text-on-primary transition-colors">
+              <span class="material-symbols-outlined text-[18px]">refresh</span>
+              새로고침
+            </button>
+            <button id="logout-btn" type="button" class="min-h-[44px] px-4 rounded-xl bg-surface-container text-on-surface-variant font-bold text-body-sm inline-flex items-center justify-center gap-1.5 hover:bg-danger hover:text-on-primary transition-colors">
+              <span class="material-symbols-outlined text-[18px]">logout</span>
+              로그아웃
+            </button>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <a href="news-write.html" class="min-h-[44px] px-5 rounded-xl bg-primary text-on-primary font-bold text-body-sm inline-flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform">
-            <span class="material-symbols-outlined text-[18px]">add</span>
-            새 글 작성
-          </a>
-          <button id="logout-btn" type="button" class="min-h-[44px] px-4 rounded-xl bg-surface-container text-on-surface-variant font-bold text-body-sm inline-flex items-center justify-center gap-1.5 hover:bg-danger hover:text-on-primary transition-colors">
-            <span class="material-symbols-outlined text-[18px]">logout</span>
-            로그아웃
-          </button>
+
+        <div id="inquiry-filter-bar" class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex gap-2">
+            <button type="button" data-inq-filter="전체" class="min-h-[44px] px-4 rounded-full bg-primary text-on-primary text-label-sm font-bold transition-colors">전체</button>
+            <button type="button" data-inq-filter="접수대기" class="min-h-[44px] px-4 rounded-full bg-white border border-border text-on-surface-variant text-label-sm font-semibold transition-colors">접수대기</button>
+            <button type="button" data-inq-filter="상담완료" class="min-h-[44px] px-4 rounded-full bg-white border border-border text-on-surface-variant text-label-sm font-semibold transition-colors">상담완료</button>
+          </div>
+          <span id="inquiry-summary" class="text-label-sm text-muted tabular-nums"></span>
         </div>
+
+        <p id="inquiry-error" class="hidden text-body-sm text-danger font-medium"></p>
+
+        <div id="admin-inquiry-list" class="flex flex-col gap-3"></div>
       </div>
 
-      <p id="dashboard-error" class="hidden text-body-sm text-danger font-medium"></p>
+      <div class="flex flex-col gap-4 pt-2 border-t border-border">
+        <div class="rounded-2xl bg-surface-container-lowest p-5 md:p-6 shadow-sm border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 class="text-headline-sm text-on-surface font-bold">게시글 관리</h2>
+            <p class="text-body-sm text-body">새 글을 작성하거나 기존 게시글을 수정·삭제할 수 있습니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="news-write.html" class="min-h-[44px] px-5 rounded-xl bg-primary text-on-primary font-bold text-body-sm inline-flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform">
+              <span class="material-symbols-outlined text-[18px]">add</span>
+              새 글 작성
+            </a>
+          </div>
+        </div>
 
-      <div class="rounded-2xl bg-surface-container-lowest shadow-sm border border-border/50 overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-surface-container-low border-b border-border text-label-sm text-on-surface-variant">
-                <th class="py-3.5 px-4 font-bold whitespace-nowrap">번호</th>
-                <th class="py-3.5 px-4 font-bold whitespace-nowrap">카테고리</th>
-                <th class="py-3.5 px-4 font-bold min-w-[200px]">제목</th>
-                <th class="py-3.5 px-4 font-bold whitespace-nowrap">작성일</th>
-                <th class="py-3.5 px-4 font-bold text-right whitespace-nowrap">관리</th>
-              </tr>
-            </thead>
-            <tbody id="admin-post-tbody" class="divide-y divide-border text-body-sm"></tbody>
-          </table>
+        <p id="dashboard-error" class="hidden text-body-sm text-danger font-medium"></p>
+
+        <div class="rounded-2xl bg-surface-container-lowest shadow-sm border border-border overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-border text-label-sm text-on-surface-variant">
+                  <th class="py-3.5 px-4 font-bold whitespace-nowrap">번호</th>
+                  <th class="py-3.5 px-4 font-bold whitespace-nowrap">카테고리</th>
+                  <th class="py-3.5 px-4 font-bold min-w-[200px]">제목</th>
+                  <th class="py-3.5 px-4 font-bold whitespace-nowrap">작성일</th>
+                  <th class="py-3.5 px-4 font-bold text-right whitespace-nowrap">관리</th>
+                </tr>
+              </thead>
+              <tbody id="admin-post-tbody" class="divide-y divide-border text-body-sm"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.06)] border-t border-border/60">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 pb-safe bg-white/95 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.06)] border-t border-border">
     <div class="flex justify-around items-center h-20 px-space-sm">
       <a class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[56px] text-on-surface-variant transition-all" href="index.html">
         <span class="material-symbols-outlined">home</span>
@@ -170,6 +206,122 @@
       const tbody = document.getElementById('admin-post-tbody');
       const dashboardError = document.getElementById('dashboard-error');
 
+      const inquiryListEl = document.getElementById('admin-inquiry-list');
+      const inquiryErrorEl = document.getElementById('inquiry-error');
+      const inquiryBadgeEl = document.getElementById('inquiry-pending-badge');
+      const inquirySummaryEl = document.getElementById('inquiry-summary');
+      const refreshInqBtn = document.getElementById('refresh-inquiries-btn');
+      const filterBar = document.getElementById('inquiry-filter-bar');
+
+      let allInquiries = [];
+      let currentInqFilter = '전체';
+
+      function renderInquiries() {
+        const pendingCount = allInquiries.filter(function (x) { return x.status !== '상담완료'; }).length;
+        const doneCount = allInquiries.length - pendingCount;
+        if (inquiryBadgeEl) inquiryBadgeEl.textContent = '대기 ' + pendingCount + '건';
+        if (inquirySummaryEl) inquirySummaryEl.textContent = '전체 ' + allInquiries.length + '건 · 접수대기 ' + pendingCount + '건 · 상담완료 ' + doneCount + '건';
+
+        const filtered = allInquiries.filter(function (item) {
+          if (currentInqFilter === '전체') return true;
+          return (item.status || '접수대기') === currentInqFilter;
+        });
+
+        if (!filtered || filtered.length === 0) {
+          inquiryListEl.innerHTML = '<div class="rounded-2xl bg-surface-container-lowest p-8 text-center text-body-sm text-muted border border-border">접수된 매물이 없습니다.</div>';
+          return;
+        }
+
+        inquiryListEl.innerHTML = filtered.map(function (item, idx) {
+          const status = item.status || '접수대기';
+          const isDone = status === '상담완료';
+          const nextStatus = isDone ? '접수대기' : '상담완료';
+          const statusClass = isDone
+            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+            : 'bg-[#f7f1e3] text-[#8c6826] border border-[#e4c280]/50';
+          const memoText = item.memo ? escapeHtml(item.memo) : '<span class="text-muted">상세 메모 없음</span>';
+          const cleanTel = String(item.phone || '').replace(/[^0-9+]/g, '');
+
+          return (
+            '<div class="rounded-2xl bg-surface-container-lowest p-5 shadow-sm border border-border flex flex-col gap-3">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<span class="text-label-sm font-bold text-muted tabular-nums">#' + (filtered.length - idx) + '</span>' +
+                  '<span class="px-2.5 py-0.5 rounded-md bg-primary text-on-primary text-label-sm font-bold">' + escapeHtml(item.dealType || '매매') + '</span>' +
+                  '<span class="px-2.5 py-0.5 rounded-full text-label-sm font-bold ' + statusClass + '">' + escapeHtml(status) + '</span>' +
+                '</div>' +
+                '<span class="text-label-sm text-muted tabular-nums">' + escapeHtml(item.createdAt || '') + '</span>' +
+              '</div>' +
+              '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">' +
+                '<div class="flex flex-col gap-1 min-w-0">' +
+                  '<a href="tel:' + escapeHtml(cleanTel) + '" class="inline-flex items-center gap-1.5 text-[16px] font-bold text-primary hover:underline tabular-nums w-fit">' +
+                    '<span class="material-symbols-outlined text-[18px]">call</span>' +
+                    escapeHtml(item.phone || '') +
+                  '</a>' +
+                  '<p class="text-body-sm text-body whitespace-pre-line break-words">' + memoText + '</p>' +
+                '</div>' +
+                '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
+                  '<button type="button" data-toggle-inq="' + escapeHtml(item.id) + '" data-next-status="' + escapeHtml(nextStatus) + '" class="min-h-[44px] px-3.5 rounded-xl bg-surface-container text-on-surface text-label-sm font-bold hover:bg-primary hover:text-on-primary transition-colors">' +
+                    (isDone ? '접수대기로 변경' : '상담완료 처리') +
+                  '</button>' +
+                  '<button type="button" data-delete-inq="' + escapeHtml(item.id) + '" class="min-h-[44px] px-3.5 rounded-xl bg-danger/10 text-danger text-label-sm font-bold hover:bg-danger hover:text-on-primary transition-colors">삭제</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        inquiryListEl.querySelectorAll('button[data-toggle-inq]').forEach(function (btn) {
+          btn.addEventListener('click', async function () {
+            const id = btn.getAttribute('data-toggle-inq');
+            const nextStatus = btn.getAttribute('data-next-status');
+            inquiryErrorEl.classList.add('hidden');
+            btn.disabled = true;
+            btn.textContent = '변경 중...';
+            try {
+              allInquiries = await updateInquiryStatus(id, nextStatus);
+              renderInquiries();
+            } catch (err) {
+              inquiryErrorEl.textContent = err.message || '상태 변경에 실패했습니다.';
+              inquiryErrorEl.classList.remove('hidden');
+              btn.disabled = false;
+            }
+          });
+        });
+
+        inquiryListEl.querySelectorAll('button[data-delete-inq]').forEach(function (btn) {
+          btn.addEventListener('click', async function () {
+            const id = btn.getAttribute('data-delete-inq');
+            if (!window.confirm('이 매물 접수 기록을 삭제하시겠습니까?')) return;
+            inquiryErrorEl.classList.add('hidden');
+            btn.disabled = true;
+            btn.textContent = '삭제 중...';
+            try {
+              allInquiries = await deleteInquiry(id);
+              renderInquiries();
+            } catch (err) {
+              inquiryErrorEl.textContent = err.message || '삭제에 실패했습니다.';
+              inquiryErrorEl.classList.remove('hidden');
+              btn.disabled = false;
+              btn.textContent = '삭제';
+            }
+          });
+        });
+      }
+
+      async function loadInquiries() {
+        inquiryErrorEl.classList.add('hidden');
+        inquiryListEl.innerHTML = '<div class="rounded-2xl bg-surface-container-lowest p-6 text-center text-body-sm text-muted border border-border">접수된 매물을 불러오는 중...</div>';
+        try {
+          allInquiries = await getInquiries();
+          renderInquiries();
+        } catch (err) {
+          inquiryErrorEl.textContent = err.message || '접수 내역을 불러오지 못했습니다.';
+          inquiryErrorEl.classList.remove('hidden');
+          inquiryListEl.innerHTML = '';
+        }
+      }
+
       async function renderDashboardTable() {
         const posts = await getPosts();
         if (!posts || posts.length === 0) {
@@ -180,10 +332,10 @@
         tbody.innerHTML = posts.map(function (post, index) {
           return (
             '<tr class="hover:bg-surface/60 transition-colors">' +
-              '<td class="py-3.5 px-4 text-muted font-medium whitespace-nowrap">' + (posts.length - index) + '</td>' +
+              '<td class="py-3.5 px-4 text-muted font-medium whitespace-nowrap tabular-nums">' + (posts.length - index) + '</td>' +
               '<td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-weak-background text-primary text-label-sm font-bold">' + escapeHtml(post.category || '공지사항') + '</span></td>' +
               '<td class="py-3.5 px-4 font-bold text-on-surface"><a href="news-detail.html?id=' + encodeURIComponent(post.id) + '" class="hover:text-primary transition-colors">' + escapeHtml(post.title || '') + '</a></td>' +
-              '<td class="py-3.5 px-4 text-muted whitespace-nowrap">' + escapeHtml(post.date || '') + '</td>' +
+              '<td class="py-3.5 px-4 text-muted whitespace-nowrap tabular-nums">' + escapeHtml(post.date || '') + '</td>' +
               '<td class="py-3.5 px-4 text-right whitespace-nowrap">' +
                 '<div class="inline-flex items-center gap-2">' +
                   '<a href="news-write.html?id=' + encodeURIComponent(post.id) + '" class="min-h-[44px] px-3.5 rounded-xl bg-surface-container text-on-surface text-label-sm font-bold inline-flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">수정</a>' +
@@ -214,6 +366,25 @@
         });
       }
 
+      if (filterBar) {
+        filterBar.querySelectorAll('button[data-inq-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            currentInqFilter = btn.getAttribute('data-inq-filter') || '전체';
+            filterBar.querySelectorAll('button[data-inq-filter]').forEach(function (b) {
+              b.classList.remove('bg-primary', 'text-on-primary', 'font-bold');
+              b.classList.add('bg-white', 'border', 'border-border', 'text-on-surface-variant', 'font-semibold');
+            });
+            btn.classList.remove('bg-white', 'border', 'border-border', 'text-on-surface-variant', 'font-semibold');
+            btn.classList.add('bg-primary', 'text-on-primary', 'font-bold');
+            renderInquiries();
+          });
+        });
+      }
+
+      if (refreshInqBtn) {
+        refreshInqBtn.addEventListener('click', loadInquiries);
+      }
+
       document.addEventListener('DOMContentLoaded', async function () {
         if (!isAdmin()) {
           loginView.classList.remove('hidden');
@@ -224,6 +395,7 @@
             const cfg = await loadConfig();
             if (passwordInput.value === cfg.admin_password) {
               sessionStorage.setItem('isAdmin', 'true');
+              sessionStorage.setItem('adminPassword', passwordInput.value);
               window.location.reload();
             } else {
               loginError.textContent = '비밀번호가 올바르지 않습니다.';
@@ -237,7 +409,7 @@
             sessionStorage.clear();
             window.location.reload();
           });
-          await renderDashboardTable();
+          await Promise.all([loadInquiries(), renderDashboardTable()]);
         }
       });
     })();
