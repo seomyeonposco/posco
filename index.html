@@ -625,16 +625,37 @@
             051-809-8545
           </a>
         </div>
-        <div class="w-full h-52 md:h-64 rounded-2xl bg-cover bg-center border border-slate-200" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCYcvEv5k8ECGYi9Vhu3ExTCemUlJjfoiwqk2UZ84tg-EXoYB_CfPVp369xK9HFXD8YvTWC0PovhmHRA4VSYF2ncOjsjsYMKURMLbu-tzQF7_zItw6PKie36FvHTkxb6RdmRJlSW68EDxKttBy4nxR88RB8C_0XosO-eMEbGIzaMO04qTg5tqYjpEG44JF1AIGc_pLemVdT5p1l7wu36fjWHXjWEkxSKYy1sHA86zM');"></div>
-        <div class="flex flex-wrap items-center gap-3 text-[14px] text-slate-700">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 font-medium">
-            <span class="material-symbols-outlined text-primary text-[18px]">directions_subway</span>
-            1호선 서면역 도보 10분
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 font-medium">
-            <span class="material-symbols-outlined text-primary text-[18px]">directions_subway</span>
-            2호선 전포역 도보 5분
-          </span>
+        <div class="w-full h-72 sm:h-80 md:h-96 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-inner">
+          <iframe
+            title="서면포스코부동산 오시는 길 구글 지도"
+            src="https://maps.google.com/maps?q=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C+%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC+%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C666%EB%B2%88%EA%B8%B8+21&hl=ko&z=17&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5 text-[14px] text-slate-700">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 font-medium">
+              <span class="material-symbols-outlined text-primary text-[18px]">directions_subway</span>
+              1호선 서면역 도보 10분
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 font-medium">
+              <span class="material-symbols-outlined text-primary text-[18px]">directions_subway</span>
+              2호선 전포역 도보 5분
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="copy-address-btn" type="button" class="min-h-[44px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[13px] font-bold inline-flex items-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[17px]">content_copy</span>
+              <span>주소 복사</span>
+            </button>
+            <a href="https://www.google.com/maps/search/?api=1&query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C+%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC+%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C666%EB%B2%88%EA%B8%B8+21" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-4 rounded-xl bg-primary hover:bg-secondary text-white text-[13px] font-bold inline-flex items-center gap-1.5 transition-colors shadow-sm">
+              <span class="material-symbols-outlined text-[17px]">map</span>
+              <span>구글 지도 크게 보기 · 길찾기</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -1063,6 +1084,28 @@
           });
           updateAreaDisplay(Number(areaPyeong.value), Number(areaSqm.value));
         }
+      }
+
+      const copyAddressBtn = document.getElementById('copy-address-btn');
+      if (copyAddressBtn) {
+        copyAddressBtn.addEventListener('click', async function () {
+          const address = '부산광역시 부산진구 중앙대로 666번길 21';
+          try {
+            await navigator.clipboard.writeText(address);
+          } catch (e) {
+            const ta = document.createElement('textarea');
+            ta.value = address;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          const span = copyAddressBtn.querySelector('span:last-child');
+          if (span) {
+            span.textContent = '주소가 복사되었습니다';
+            setTimeout(function () { span.textContent = '주소 복사'; }, 2000);
+          }
+        });
       }
 
       document.addEventListener('DOMContentLoaded', function () {
