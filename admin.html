@@ -249,6 +249,7 @@
                   '<span class="text-label-sm font-bold text-muted tabular-nums">#' + (filtered.length - idx) + '</span>' +
                   '<span class="px-2.5 py-0.5 rounded-md bg-primary text-on-primary text-label-sm font-bold">' + escapeHtml(item.dealType || '매매') + '</span>' +
                   '<span class="px-2.5 py-0.5 rounded-full text-label-sm font-bold ' + statusClass + '">' + escapeHtml(status) + '</span>' +
+                  (item.privacyAgreed ? '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">개인정보 동의</span>' : '') +
                 '</div>' +
                 '<span class="text-label-sm text-muted tabular-nums">' + escapeHtml(item.createdAt || '') + '</span>' +
               '</div>' +

@@ -58,7 +58,8 @@ async function submitInquiry(inquiryData) {
     body: JSON.stringify({
       phone: String(inquiryData.phone || '').trim(),
       dealType: String(inquiryData.dealType || '매매').trim(),
-      memo: String(inquiryData.memo || '').trim()
+      memo: String(inquiryData.memo || '').trim(),
+      privacyAgreed: Boolean(inquiryData.privacyAgreed)
     })
   });
   let data = {};

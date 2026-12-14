@@ -290,6 +290,21 @@
               <label for="quick-memo" class="text-[13px] font-semibold text-slate-700">매물 정보 (단지·동/호수·희망조건)</label>
               <textarea id="quick-memo" class="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-on-surface placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all text-[14px] leading-relaxed resize-none" placeholder="예: 센트럴스타 101동 1502호 매매 의뢰합니다." rows="2"></textarea>
             </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="quick-privacy-agree" class="min-h-[44px] flex items-center gap-2.5 cursor-pointer select-none text-[13px] font-medium text-slate-700 flex-1">
+                  <input id="quick-privacy-agree" type="checkbox" required class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary/30 shrink-0 accent-[#0f2c59]">
+                  <span><strong class="text-primary font-bold">[필수]</strong> 개인정보 수집·이용 동의</span>
+                </label>
+                <button id="privacy-toggle-btn" type="button" aria-expanded="false" aria-controls="privacy-detail-box" class="min-h-[44px] px-2 text-[12px] font-semibold text-muted hover:text-primary underline shrink-0">내용 보기</button>
+              </div>
+              <div id="privacy-detail-box" class="hidden border-t border-slate-200/80 pt-2.5 pb-1 text-[12px] leading-relaxed text-slate-600 flex flex-col gap-1">
+                <p><strong>1. 수집·이용 목적:</strong> 매물 접수 확인, 시세 검토 및 중개 상담 연락</p>
+                <p><strong>2. 수집 항목:</strong> 연락처(전화번호), 거래 유형, 매물 메모(동·호수 및 상세내용)</p>
+                <p><strong>3. 보유·이용 기간:</strong> 상담 완료 또는 고객 삭제 요청 시까지 (관계 법령에 따라 보존이 필요한 경우 해당 기간)</p>
+                <p><strong>4. 동의 거부 권리:</strong> 동의를 거부할 수 있으나, 거부 시 간편 매물 접수 및 상담 연락이 제한됩니다.</p>
+              </div>
+            </div>
             <button id="quick-submit-btn" class="w-full min-h-[50px] bg-gradient-to-r from-[#0c2340] to-[#173c6e] hover:from-[#102e54] hover:to-[#1d4b88] text-white rounded-xl font-bold text-[15px] shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-1.5" type="submit">
               <span>전문 중개사에게 매물 접수하기</span>
               <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
@@ -673,8 +688,21 @@
       const quickForm = document.getElementById('quick-listing-form');
       const quickTel = document.getElementById('quick-tel');
       const quickMemo = document.getElementById('quick-memo');
+      const quickPrivacyAgree = document.getElementById('quick-privacy-agree');
+      const privacyToggleBtn = document.getElementById('privacy-toggle-btn');
+      const privacyDetailBox = document.getElementById('privacy-detail-box');
       const quickSubmitBtn = document.getElementById('quick-submit-btn');
       const quickMsg = document.getElementById('quick-form-msg');
+
+      if (privacyToggleBtn && privacyDetailBox) {
+        privacyToggleBtn.addEventListener('click', function () {
+          const willShow = privacyDetailBox.classList.contains('hidden');
+          privacyDetailBox.classList.toggle('hidden', !willShow);
+          privacyToggleBtn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+          privacyToggleBtn.textContent = willShow ? '닫기' : '내용 보기';
+        });
+      }
+
       if (quickForm) {
         quickForm.addEventListener('submit', async function (e) {
           e.preventDefault();
@@ -682,6 +710,14 @@
             quickMsg.classList.add('hidden');
             quickMsg.classList.remove('text-danger', 'bg-error-container', 'border-danger/30');
             quickMsg.classList.add('text-primary', 'bg-[#edf2f8]', 'border-primary/20');
+          }
+          if (!quickPrivacyAgree || !quickPrivacyAgree.checked) {
+            if (quickMsg) {
+              quickMsg.textContent = '개인정보 수집·이용에 동의해 주세요.';
+              quickMsg.classList.remove('hidden', 'text-primary', 'bg-[#edf2f8]', 'border-primary/20');
+              quickMsg.classList.add('text-danger', 'bg-error-container', 'border-danger/30');
+            }
+            return;
           }
           const phone = quickTel ? quickTel.value.trim() : '';
           const memo = quickMemo ? quickMemo.value.trim() : '';
@@ -693,7 +729,8 @@
             await submitInquiry({
               phone: phone,
               dealType: selectedDealType,
-              memo: memo
+              memo: memo,
+              privacyAgreed: true
             });
             if (quickMsg) {
               quickMsg.textContent = '매물 접수가 완료되었습니다. 대표 공인중개사가 확인 후 곧 연락드리겠습니다.';

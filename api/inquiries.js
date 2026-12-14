@@ -133,17 +133,23 @@ export default async function handler(req, res) {
         : "매매";
       const memo = String(body.memo || "").trim().slice(0, 1000);
 
+      if (body.privacyAgreed !== true) {
+        return res.status(400).json({ error: "개인정보 수집·이용에 동의해 주세요." });
+      }
       if (!phone || phone.replace(/\D/g, "").length < 7) {
         return res.status(400).json({ error: "올바른 연락처를 입력해 주세요." });
       }
 
+      const timestamp = getKstTimestamp();
       const newInquiry = {
         id: `inq-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`,
         dealType,
         phone,
         memo,
+        privacyAgreed: true,
+        privacyAgreedAt: timestamp,
         status: "접수대기",
-        createdAt: getKstTimestamp()
+        createdAt: timestamp
       };
 
       await mutateInquiries(
