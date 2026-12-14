@@ -14,7 +14,7 @@ async function loadConfig() {
     github_owner: String(file.github_owner || '').trim(),
     github_repo: String(file.github_repo || '').trim(),
     data_file_path: String(file.data_file_path || 'data/posts.json').trim(),
-    admin_password: String(api.admin_password || file.admin_password || 'admin1234').trim()
+    admin_password: String(api.admin_password || file.admin_password || 'seomyeonposco').trim()
   };
   return _config;
 }

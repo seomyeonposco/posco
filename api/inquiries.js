@@ -53,7 +53,7 @@ async function readInquiriesFile(owner, repo, token) {
     try {
       const j = await res.json();
       if (j && j.message) msg = j.message;
-    } catch (e) {}
+    } catch (e) { }
     throw new Error(`저장소 조회 실패: ${msg} (${res.status})`);
   }
 
@@ -100,7 +100,7 @@ async function mutateInquiries(owner, repo, token, mutator, commitMessage) {
     try {
       const j = await putRes.json();
       if (j && j.message) msg = j.message;
-    } catch (e) {}
+    } catch (e) { }
     throw new Error(`저장 실패: ${msg} (${putRes.status})`);
   }
   throw new Error("동시 요청 처리 중 충돌이 발생했습니다. 다시 시도해 주세요.");
@@ -117,7 +117,7 @@ export default async function handler(req, res) {
   }
 
   const token = (process.env.GITHUB_TOKEN || "").replace(/\s+/g, "");
-  const adminPassword = (process.env.ADMIN_PASSWORD || "admin1234").trim();
+  const adminPassword = (process.env.ADMIN_PASSWORD || "seomyeonposco").trim();
   const { owner, repo } = getRepoConfig();
 
   if (!token) {
