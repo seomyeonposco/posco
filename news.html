@@ -6,6 +6,10 @@
   <title>부동산 소식 | 서면포스코부동산</title>
   <meta name="description" content="서면더샵센트럴스타 단지 소식, 부동산 세무·법률 체크리스트, 부산진구 서면권 전월세 시장 동향 및 공지사항.">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F2C59">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="canonical" href="https://posco-nine.vercel.app/news">
   <link rel="alternate" type="text/plain" title="LLMs Context" href="https://posco-nine.vercel.app/llms.txt">
   <meta property="og:type" content="website">
@@ -143,16 +147,16 @@
 <body class="bg-surface font-body flex flex-col min-h-screen text-[14px] sm:text-[15px]">
   <header class="sticky top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl pt-safe border-b border-border/60">
     <div class="max-w-5xl mx-auto h-16 px-gutter md:px-6 flex items-center justify-between gap-4">
-      <a href="news.html" class="flex items-center gap-2 min-h-[44px]">
+      <a href="/news" class="flex items-center gap-2 min-h-[44px]">
         <span class="text-headline-xs text-on-surface font-bold">부동산 소식</span>
       </a>
       <nav class="hidden md:flex items-center gap-6">
-        <a href="index.html" class="min-h-[44px] inline-flex items-center px-2 text-body-sm font-medium text-on-surface-variant hover:text-primary transition-colors">홈</a>
-        <a href="news.html" class="min-h-[44px] inline-flex items-center px-2 text-body-sm font-bold text-primary">부동산 소식</a>
-        <a href="index.html#agent-section" class="min-h-[44px] inline-flex items-center px-2 text-body-sm font-medium text-on-surface-variant hover:text-primary transition-colors">소개</a>
-        <a href="admin.html" class="min-h-[44px] inline-flex items-center px-3 rounded-xl bg-surface-container text-body-sm font-medium text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors">관리자</a>
+        <a href="/" class="min-h-[44px] inline-flex items-center px-2 text-body-sm font-medium text-on-surface-variant hover:text-primary transition-colors">홈</a>
+        <a href="/news" class="min-h-[44px] inline-flex items-center px-2 text-body-sm font-bold text-primary">부동산 소식</a>
+        <a href="/#agent-section" class="min-h-[44px] inline-flex items-center px-2 text-body-sm font-medium text-on-surface-variant hover:text-primary transition-colors">소개</a>
+        <a href="/admin" class="min-h-[44px] inline-flex items-center px-3 rounded-xl bg-surface-container text-body-sm font-medium text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors">관리자</a>
       </nav>
-      <a href="admin.html" aria-label="관리자 페이지" class="w-11 h-11 rounded-full bg-primary flex items-center justify-center shrink-0 active:scale-95 transition-transform">
+      <a href="/admin" aria-label="관리자 페이지" class="w-11 h-11 rounded-full bg-primary flex items-center justify-center shrink-0 active:scale-95 transition-transform">
         <span class="material-symbols-outlined text-on-primary text-[20px]">person</span>
       </a>
     </div>
@@ -216,7 +220,7 @@
               <span>051-809-8545</span>
             </div>
           </div>
-          <a href="index.html" class="min-h-[44px] w-full rounded-xl bg-surface-container text-primary font-bold text-body-sm flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+          <a href="/" class="min-h-[44px] w-full rounded-xl bg-surface-container text-primary font-bold text-body-sm flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
             메인 홈페이지로 이동
           </a>
         </div>
@@ -225,21 +229,21 @@
 
     <footer class="mt-8 pt-4 pb-2 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-label-sm text-muted">
       <span>© 2026 서면포스코부동산. All rights reserved.</span>
-      <a href="admin.html" class="min-h-[44px] inline-flex items-center px-3 text-label-sm font-medium text-on-surface-variant hover:text-primary transition-colors">Agent Login</a>
+      <a href="/admin" class="min-h-[44px] inline-flex items-center px-3 text-label-sm font-medium text-on-surface-variant hover:text-primary transition-colors">Agent Login</a>
     </footer>
   </main>
 
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.06)] border-t border-border/60">
     <div class="flex justify-around items-center h-20 px-space-sm">
-      <a class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[56px] text-on-surface-variant transition-all" href="index.html">
+      <a class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[56px] text-on-surface-variant transition-all" href="/">
         <span class="material-symbols-outlined">home</span>
         <span class="text-label-sm">홈</span>
       </a>
-      <a aria-current="page" class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[56px] text-primary font-bold transition-all" href="news.html">
+      <a aria-current="page" class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[56px] text-primary font-bold transition-all" href="/news">
         <span class="material-symbols-outlined">newspaper</span>
         <span class="text-label-sm">부동산 소식</span>
       </a>
-      <a class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[56px] text-on-surface-variant transition-all" href="index.html#agent-section">
+      <a class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[56px] text-on-surface-variant transition-all" href="/#agent-section">
         <span class="material-symbols-outlined">store</span>
         <span class="text-label-sm">소개</span>
       </a>
@@ -287,7 +291,7 @@
         const heroSummary = heroSummaryRaw.length > 90 ? heroSummaryRaw.slice(0, 90) + '...' : heroSummaryRaw;
 
         featuredWrap.innerHTML = (
-          '<a href="news-detail.html?id=' + encodeURIComponent(hero.id) + '" class="relative w-full rounded-2xl bg-surface-container-low p-6 overflow-hidden shadow-sm flex flex-col justify-between gap-4 hover:shadow-md transition-all">' +
+          '<a href="/news-detail?id=' + encodeURIComponent(hero.id) + '" class="relative w-full rounded-2xl bg-surface-container-low p-6 overflow-hidden shadow-sm flex flex-col justify-between gap-4 hover:shadow-md transition-all">' +
             '<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>' +
             '<div class="flex items-center justify-between z-10">' +
               '<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-bold">' +
@@ -314,7 +318,7 @@
           const summaryRaw = markdownToText(post.content || '');
           const summary = summaryRaw.length > 85 ? summaryRaw.slice(0, 85) + '...' : summaryRaw;
           return (
-            '<a href="news-detail.html?id=' + encodeURIComponent(post.id) + '" class="min-h-[44px] bg-surface-container-lowest rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col gap-2 hover:shadow-md active:scale-[0.99] transition-all border border-border/40">' +
+            '<a href="/news-detail?id=' + encodeURIComponent(post.id) + '" class="min-h-[44px] bg-surface-container-lowest rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col gap-2 hover:shadow-md active:scale-[0.99] transition-all border border-border/40">' +
               '<div class="flex items-center justify-between gap-2">' +
                 '<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-primary text-label-sm font-bold">' + escapeHtml(post.category || '공지사항') + '</span>' +
                 '<span class="text-label-sm text-muted">' + escapeHtml(post.date || '') + '</span>' +
